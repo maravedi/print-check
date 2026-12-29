@@ -1,5 +1,7 @@
-// Pre-approved fidget catalog for Tinkercad 3D Print Pre-Check.
-// All models are pre-validated to pass all checks, require zero supports, and fit within class limits.
+// Fidget catalog for Tinkercad 3D Print Pre-Check.
+// Entries with stlPath are hosted here and pass the class checks.
+// Entries with sourceUrl link to the designer's page: only our own picture is hosted,
+// and the teacher prints from their own copy. Keep author and license on those.
 
 export const STORE_FIDGETS = [
   {
@@ -58,22 +60,69 @@ export const STORE_FIDGETS = [
     "highlights": "0 supports • Captive barrel hinge"
   },
   {
-    "id": "hex-clicker",
-    "name": "Tactile Hex Clicker",
+    "id": "motor-fidget",
+    "name": "Motor Fidget",
     "coins": 3,
-    "timeMinutes": 8,
+    "timeMinutes": 27,
     "dimensionsMm": [
-      36,
-      31,
-      6
+      60,
+      28,
+      10
     ],
     "tags": [
-      "Compliant Mechanism",
-      "Tactile",
-      "Pocket"
+      "Print-in-Place",
+      "Spinning"
     ],
-    "description": "Pocket-sized hexagonal clicker featuring an integrated compliant S-spring and ergonomic finger dimple.",
-    "stlPath": "./models/fidgets/hex-clicker.stl",
-    "highlights": "0 supports • Compliant S-spring"
+    "description": "A little motor that you spin. A small support block comes off after printing.",
+    "highlights": "1 support to remove",
+    "sourceUrl": "https://www.printables.com/model/1247082-motor-fidget-print-in-place",
+    "author": "Mars3D",
+    "license": "CC BY-NC 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+    "image": "./models/fidgets/motor-fidget.png"
+  },
+  {
+    "id": "drjones-gear-ring",
+    "name": "Fidget Gear Ring",
+    "coins": 3,
+    "timeMinutes": 23,
+    "dimensionsMm": [
+      35,
+      35,
+      7
+    ],
+    "tags": [
+      "Print-in-Place",
+      "Wearable"
+    ],
+    "description": "A finger ring with little planet gears that turn inside it. Size 18.",
+    "highlights": "0 supports",
+    "sourceUrl": "https://www.printables.com/model/909541-fidget-gear-ring",
+    "author": "DrJones",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "image": "./models/fidgets/drjones-gear-ring.png"
+  },
+  {
+    "id": "flexi-cat",
+    "name": "Flexi Cat",
+    "coins": 3,
+    "timeMinutes": 29,
+    "dimensionsMm": [
+      34,
+      72,
+      18
+    ],
+    "tags": [
+      "Print-in-Place",
+      "Flexible"
+    ],
+    "description": "A jointed cat that wiggles.",
+    "highlights": "0 supports, printed at 90% size",
+    "sourceUrl": "https://www.printables.com/model/1307306-flexi-cat-new-design",
+    "author": "Symbiance",
+    "license": "CC BY-NC-ND 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+    "image": "./models/fidgets/flexi-cat.png"
   }
 ];

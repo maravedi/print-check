@@ -84,8 +84,10 @@ if (existingIdx >= 0) {
   console.log(`✓ Added new catalog entry '${id}'`);
 }
 
-const catalogCode = `// Pre-approved fidget catalog for Tinkercad 3D Print Pre-Check.
-// All models are pre-validated to pass all checks, require zero supports, and fit within class limits.
+const catalogCode = `// Fidget catalog for Tinkercad 3D Print Pre-Check.
+// Entries with stlPath are hosted here and pass the class checks.
+// Entries with sourceUrl link to the designer's page: only our own picture is hosted,
+// and the teacher prints from their own copy. Keep author and license on those.
 
 export const STORE_FIDGETS = ${JSON.stringify(updatedList, null, 2)};
 `;

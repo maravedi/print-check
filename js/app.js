@@ -139,7 +139,20 @@ function renderStore() {
     const tagsHtml = item.tags.map((t) => `<span class="fidget-tag">${escapeHtml(t)}</span>`).join("");
     const dimsText = `${item.dimensionsMm[0]} × ${item.dimensionsMm[1]} × ${item.dimensionsMm[2]} mm`;
 
+    const linked = Boolean(item.sourceUrl);
+    const imageHtml = linked
+      ? `<img class="fidget-image" src="${escapeHtml(item.image)}" alt="Picture of ${escapeHtml(item.name)}" loading="lazy">`
+      : "";
+    const creditHtml = linked
+      ? `<p class="fidget-credit">Design by ${escapeHtml(item.author)}, <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a></p>`
+      : "";
+    const actionsHtml = linked
+      ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-download-stl">View on Printables</a>`
+      : `<button type="button" class="btn-inspect" data-id="${item.id}">👁️ Inspect in 3D</button>
+        <a href="${item.stlPath}" download="${item.id}.stl" class="btn-download-stl">📥 Download STL</a>`;
+
     card.innerHTML = `
+      ${imageHtml}
       <div class="fidget-header">
         <div class="fidget-title-group">
           <h3>${escapeHtml(item.name)}</h3>
@@ -153,14 +166,14 @@ function renderStore() {
         <span>📐 ${dimsText}</span>
         <span>✨ ${escapeHtml(item.highlights)}</span>
       </div>
+      ${creditHtml}
       <div class="fidget-actions">
-        <button type="button" class="btn-inspect" data-id="${item.id}">👁️ Inspect in 3D</button>
-        <a href="${item.stlPath}" download="${item.id}.stl" class="btn-download-stl">📥 Download STL</a>
+        ${actionsHtml}
       </div>
     `;
 
     const inspectBtn = card.querySelector(".btn-inspect");
-    inspectBtn.addEventListener("click", async () => {
+    inspectBtn?.addEventListener("click", async () => {
       if (activeStoreCard) activeStoreCard.classList.remove("active-preview");
       card.classList.add("active-preview");
       activeStoreCard = card;
