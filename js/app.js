@@ -10,7 +10,7 @@ import { generateOrcaPreset } from "./preset.js";
 import { buildPauseProject } from "./threemf.js";
 import { parseStl } from "./stl.js";
 import { STORE_FIDGETS } from "./store-catalog.js";
-import { loadStoreModel } from "./store-model.js";
+import { fetchStl, loadStoreModel } from "./store-model.js";
 
 const params = new URLSearchParams(window.location.search);
 const maxMinutes = Math.max(1, Math.min(600, Number(params.get("max")) || 30));
@@ -146,11 +146,11 @@ function renderStore() {
       ? `<img class="fidget-image" src="${escapeHtml(item.image)}" alt="Picture of ${escapeHtml(item.name)}" loading="lazy">`
       : "";
     const creditHtml = linked
-      ? `<p class="fidget-credit">Design by ${escapeHtml(item.author)}, <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a></p>`
+      ? `<p class="fidget-credit">Design by <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.author)}</a>, <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a></p>`
       : "";
     const actionsHtml = linked
       ? `<button type="button" class="btn-inspect btn-view">👁️ View in 3D</button>
-        <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-download-stl">View on Printables</a>`
+        <button type="button" class="btn-download-stl btn-unpack">📥 Download STL</button>`
       : `<button type="button" class="btn-inspect" data-id="${item.id}">👁️ Inspect in 3D</button>
         <a href="${item.stlPath}" download="${item.id}.stl" class="btn-download-stl">📥 Download STL</a>`;
 
@@ -182,6 +182,9 @@ function renderStore() {
       activeStoreCard = card;
       viewModel(item, viewBtn);
     });
+
+    const unpackBtn = card.querySelector(".btn-unpack");
+    unpackBtn?.addEventListener("click", () => downloadModel(item, unpackBtn));
 
     const inspectBtn = card.querySelector(".btn-inspect:not(.btn-view)");
     inspectBtn?.addEventListener("click", async () => {
@@ -219,7 +222,7 @@ async function viewModel(item, button) {
   button.disabled = true;
   button.textContent = "Loading 3D...";
   try {
-    const { pos, size } = await loadStoreModel(item.viewPath);
+    const { pos, size } = await loadStoreModel(item.gzPath);
     if (id !== requestId) return;
     viewedSize = size;
     viewer.setBed(PRINTERS.p1s.bed);
@@ -232,6 +235,25 @@ async function viewModel(item, button) {
   } finally {
     button.disabled = false;
     button.textContent = "👁️ View in 3D";
+  }
+}
+
+// The hosted file is gzipped, so unpack it here and hand the student a plain .stl.
+async function downloadModel(item, button) {
+  button.disabled = true;
+  button.textContent = "Getting file...";
+  try {
+    const url = URL.createObjectURL(new Blob([await fetchStl(item.gzPath)], { type: "model/stl" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `${item.id}.stl`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    button.textContent = "📥 Download STL";
+  } catch {
+    button.textContent = "Download failed, try again";
+  } finally {
+    button.disabled = false;
   }
 }
 

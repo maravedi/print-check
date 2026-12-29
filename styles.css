@@ -950,6 +950,7 @@ body {
 }
 
 .btn-download-stl {
+  font-family: inherit;
   padding: 7px 12px;
   background: rgba(56, 189, 248, 0.12);
   border: 1px solid rgba(56, 189, 248, 0.35);

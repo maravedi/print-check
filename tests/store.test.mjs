@@ -20,13 +20,13 @@ test("store entries either host a printable model or credit and link the designe
     assert.ok(item.sourceUrl.startsWith("https://www.printables.com/model/"), item.id);
     assert.ok(item.author && item.license && item.licenseUrl, item.id);
     assert.ok(existsSync(file(item.image)), item.id);
-    assert.ok(existsSync(file(item.viewPath)), item.id);
+    assert.ok(existsSync(file(item.gzPath)), item.id);
   }
 });
 
 test("each designer model unpacks and stands on the bed", async () => {
-  for (const item of STORE_FIDGETS.filter((i) => i.viewPath)) {
-    const bytes = readFileSync(file(item.viewPath));
+  for (const item of STORE_FIDGETS.filter((i) => i.gzPath)) {
+    const bytes = readFileSync(file(item.gzPath));
     const stl = await unpackStl(bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
     const { size } = placeOnBed(parseStl(stl));
     assert.ok(size.every((v) => v > 1 && v < 100), `${item.id} ${size}`);

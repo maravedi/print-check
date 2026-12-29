@@ -1,4 +1,4 @@
-// Loads a gzipped STL for the store's 3D view and stands it on the middle of the bed.
+// Loads a gzipped STL for the store's download and 3D view.
 import { parseStl } from "./stl.js";
 
 export async function unpackStl(buffer) {
@@ -20,8 +20,12 @@ export function placeOnBed(pos) {
   return { pos, size: max.map((v, k) => v - min[k]) };
 }
 
-export async function loadStoreModel(path) {
+export async function fetchStl(path) {
   const resp = await fetch(path);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-  return placeOnBed(parseStl(await unpackStl(await resp.arrayBuffer())));
+  return unpackStl(await resp.arrayBuffer());
+}
+
+export async function loadStoreModel(path) {
+  return placeOnBed(parseStl(await fetchStl(path)));
 }

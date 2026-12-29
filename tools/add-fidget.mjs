@@ -87,7 +87,7 @@ if (existingIdx >= 0) {
 const catalogCode = `// Fidget catalog for Tinkercad 3D Print Pre-Check.
 // Entries with stlPath are hosted here and pass the class checks.
 // Entries with sourceUrl are another designer's work: keep author and license on those.
-// Their viewPath is the designer's model, unchanged and gzipped, for the 3D view only.
+// Their gzPath is the designer's model, unchanged and gzipped, for the 3D view and download.
 
 export const STORE_FIDGETS = ${JSON.stringify(updatedList, null, 2)};
 `;

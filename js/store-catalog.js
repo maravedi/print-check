@@ -1,7 +1,7 @@
 // Fidget catalog for Tinkercad 3D Print Pre-Check.
 // Entries with stlPath are hosted here and pass the class checks.
 // Entries with sourceUrl are another designer's work: keep author and license on those.
-// Their viewPath is the designer's model, unchanged and gzipped, for the 3D view only.
+// Their gzPath is the designer's model, unchanged and gzipped, for the 3D view and download.
 
 export const STORE_FIDGETS = [
   {
@@ -80,7 +80,7 @@ export const STORE_FIDGETS = [
     "license": "CC BY-NC 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
     "image": "./models/fidgets/motor-fidget.png",
-    "viewPath": "./models/fidgets/motor-fidget.stl.gz"
+    "gzPath": "./models/fidgets/motor-fidget.stl.gz"
   },
   {
     "id": "drjones-gear-ring",
@@ -103,7 +103,7 @@ export const STORE_FIDGETS = [
     "license": "CC BY-NC-ND 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
     "image": "./models/fidgets/drjones-gear-ring.png",
-    "viewPath": "./models/fidgets/drjones-gear-ring.stl.gz"
+    "gzPath": "./models/fidgets/drjones-gear-ring.stl.gz"
   },
   {
     "id": "flexi-cat",
@@ -126,6 +126,6 @@ export const STORE_FIDGETS = [
     "license": "CC BY-NC-ND 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
     "image": "./models/fidgets/flexi-cat.png",
-    "viewPath": "./models/fidgets/flexi-cat.stl.gz"
+    "gzPath": "./models/fidgets/flexi-cat.stl.gz"
   }
 ];
