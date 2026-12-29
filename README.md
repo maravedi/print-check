@@ -37,7 +37,7 @@ Learning questions appear alongside applicable findings. Students can request a 
 
 ## Deploying to GitHub Pages
 
-The site has no build step. `.github/workflows/pages.yml` copies only `index.html`, `styles.css`, `js/`, `fonts/`, `models/` (tracked files only: the store fidgets) and `LICENSE` to Pages, so `tests/` and `tools/` are not published. Store entries with a `sourceUrl` link to the designer's page and host only a picture, not the model.
+The site has no build step. `.github/workflows/pages.yml` copies only `index.html`, `styles.css`, `js/`, `fonts/`, `models/` (tracked files only: the store fidgets) and `LICENSE` to Pages, so `tests/` and `tools/` are not published. Store entries with a `sourceUrl` credit and link the designer; their models are hosted unchanged (gzipped) for the 3D view, under their Creative Commons licenses.
 
 1. Create the GitHub repository and push this folder to `main`.
 2. In the repository, open Settings, then Pages, and set Source to **GitHub Actions**.

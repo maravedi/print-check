@@ -10,6 +10,7 @@ import { generateOrcaPreset } from "./preset.js";
 import { buildPauseProject } from "./threemf.js";
 import { parseStl } from "./stl.js";
 import { STORE_FIDGETS } from "./store-catalog.js";
+import { loadStoreModel } from "./store-model.js";
 
 const params = new URLSearchParams(window.location.search);
 const maxMinutes = Math.max(1, Math.min(600, Number(params.get("max")) || 30));
@@ -97,6 +98,7 @@ document.getElementById("sample-slow").addEventListener("click", () => {
 
 // View switcher (Check My Design vs Fidget Store)
 let storeRendered = false;
+let viewedSize = null;
 let activeStoreCard = null;
 
 function switchView(view) {
@@ -147,7 +149,8 @@ function renderStore() {
       ? `<p class="fidget-credit">Design by ${escapeHtml(item.author)}, <a href="${escapeHtml(item.licenseUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.license)}</a></p>`
       : "";
     const actionsHtml = linked
-      ? `<a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-download-stl">View on Printables</a>`
+      ? `<button type="button" class="btn-inspect btn-view">👁️ View in 3D</button>
+        <a href="${escapeHtml(item.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-download-stl">View on Printables</a>`
       : `<button type="button" class="btn-inspect" data-id="${item.id}">👁️ Inspect in 3D</button>
         <a href="${item.stlPath}" download="${item.id}.stl" class="btn-download-stl">📥 Download STL</a>`;
 
@@ -172,7 +175,15 @@ function renderStore() {
       </div>
     `;
 
-    const inspectBtn = card.querySelector(".btn-inspect");
+    const viewBtn = card.querySelector(".btn-view");
+    viewBtn?.addEventListener("click", () => {
+      if (activeStoreCard) activeStoreCard.classList.remove("active-preview");
+      card.classList.add("active-preview");
+      activeStoreCard = card;
+      viewModel(item, viewBtn);
+    });
+
+    const inspectBtn = card.querySelector(".btn-inspect:not(.btn-view)");
     inspectBtn?.addEventListener("click", async () => {
       if (activeStoreCard) activeStoreCard.classList.remove("active-preview");
       card.classList.add("active-preview");
@@ -199,8 +210,34 @@ function renderStore() {
   }
 }
 
+// Shows another designer's model as it is, without running the class checks: the card
+// already says how the teacher prints it.
+async function viewModel(item, button) {
+  const id = ++requestId;
+  resetReport();
+  viewedSize = null;
+  button.disabled = true;
+  button.textContent = "Loading 3D...";
+  try {
+    const { pos, size } = await loadStoreModel(item.viewPath);
+    if (id !== requestId) return;
+    viewedSize = size;
+    viewer.setBed(PRINTERS.p1s.bed);
+    viewer.setModel(pos, size);
+    canvas.scrollIntoView({ block: "nearest" });
+  } catch (err) {
+    if (id !== requestId) return;
+    switchView("check");
+    showError(`Could not load ${item.name}: ${err.message}`);
+  } finally {
+    button.disabled = false;
+    button.textContent = "👁️ View in 3D";
+  }
+}
+
 resetCamBtn.addEventListener("click", () => {
-  if (lastReport?.size) viewer.fitCamera(lastReport.size);
+  const size = lastReport?.size ?? viewedSize;
+  if (size) viewer.fitCamera(size);
 });
 function toggleFocus() {
   const focused = viewer.setIsolated(!viewer.isolated);
@@ -299,6 +336,7 @@ function runAnalysis(buffer, fileName, apply) {
 }
 
 function resetReport() {
+  viewedSize = null;
   clearTimeout(watchdog);
   if (fixUrl) { URL.revokeObjectURL(fixUrl); fixUrl = null; }
   if (worker) { worker.terminate(); worker = null; }
